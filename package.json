@@ -1,0 +1,12 @@
+{
+  "name": "juego-context",
+  "version": "1.0.0",
+  "description": "Prueba de juego utilizando context",
+  "license": "ISC",
+  "author": "Claudio D'Angiolo",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
