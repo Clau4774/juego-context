@@ -10,12 +10,12 @@ export class Player extends Object {
         console.log(this.positionX, 'positionX');
         console.log(this.positionY, 'positionY');
 
-        if(keyPress.key === 'd') return this.positionX + this.speed;
+        if(keyPress.key === 'd') return this.positionX = this.positionX + this.speed;
 
-        if(keyPress.key === 'a') return this.positionX - this.speed;
+        if(keyPress.key === 'a') return this.positionX = this.positionX - this.speed;
 
-        if(keyPress.key === 'w') return this.positionY - this.speed;
+        if(keyPress.key === 'w') return this.positionY = this.positionY - this.speed;
 
-        if(keyPress.key === 's') return this.positionY + this.speed;
+        if(keyPress.key === 's') return this.positionY = this.positionY + this.speed;
     }
 }

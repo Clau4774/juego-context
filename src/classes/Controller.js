@@ -26,11 +26,11 @@ export class Controller {
     }
 
     drawPlayer() {
-        this.scenario.fillStyle = this.principalColor;
-        this.drawObject(this.player.getDimensions());
+       this.drawObject(this.player.getDimensions());
     }
 
     movePlayer(event) {
-        this.player.move(event)
+        this.player.move(event);
+        this.drawPlayer();
     }
 }

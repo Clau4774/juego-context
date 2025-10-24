@@ -8,7 +8,7 @@ const ctx = canvas.getContext('2d');
 
 const floorConfig = {
     width: innerWidth,
-    height: (innerHeight / 3),
+    height: (innerHeight / 6),
     positionX: 0.5,
     positionY: innerHeight - 200
 }
@@ -26,5 +26,7 @@ controller.drawObject(object.getDimensions());
 controller.drawPlayer();
 
 addEventListener('keypress', (e) => {
+    controller.makeScenario();
+    controller.drawObject(object.getDimensions());
     controller.movePlayer(e);
 })
