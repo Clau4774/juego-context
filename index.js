@@ -1,13 +1,10 @@
 import { Controller } from "./src/classes/Controller.js";
 import { Object } from "./src/classes/Object.js";
+import { Player } from "./src/classes/Player.js";
 
 const canvas = document.querySelector('canvas');
 
 const ctx = canvas.getContext('2d');
-
-
-
-
 
 const floorConfig = {
     width: innerWidth,
@@ -18,9 +15,16 @@ const floorConfig = {
 
 const object = new Object(floorConfig);
 
+const player = new Player({width: 50.5, height: 100.5, positionX: 30.5, positionY: 30.5, speed: 10})
 
-const controller = new Controller(ctx, object);
+const controller = new Controller(ctx, player);
 
 controller.makeScenario();
 
 controller.drawObject(object.getDimensions());
+
+controller.drawPlayer();
+
+addEventListener('keypress', (e) => {
+    controller.movePlayer(e);
+})

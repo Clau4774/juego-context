@@ -4,6 +4,8 @@ export class Controller {
         this.player = player
     }
 
+    principalColor = '#eee';
+
     makeScenario() {
         const scenarioWidth = innerWidth; 
         const scenarioHeight = innerHeight;
@@ -19,7 +21,16 @@ export class Controller {
     }
 
     drawObject({width, height, positionX, positionY}) {
-        this.scenario.fillStyle = '#eee';
+        this.scenario.fillStyle = this.principalColor;
         this.scenario.fillRect(positionX, positionY, width, height);
+    }
+
+    drawPlayer() {
+        this.scenario.fillStyle = this.principalColor;
+        this.drawObject(this.player.getDimensions());
+    }
+
+    movePlayer(event) {
+        this.player.move(event)
     }
 }
