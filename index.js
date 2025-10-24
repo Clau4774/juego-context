@@ -8,8 +8,19 @@ const ctx = canvas.getContext('2d');
 
 
 
-const object = new Object(300.5, 400.5, 30.5, 40.5);
+
+const floorConfig = {
+    width: innerWidth,
+    height: (innerHeight / 3),
+    positionX: 0.5,
+    positionY: innerHeight - 200
+}
+
+const object = new Object(floorConfig);
+
 
 const controller = new Controller(ctx, object);
 
 controller.makeScenario();
+
+controller.drawObject(object.getDimensions());

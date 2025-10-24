@@ -18,5 +18,8 @@ export class Controller {
         this.scenario.fillRect(0, 0, scenarioWidth, scenarioHeight)
     }
 
-    drawObject
+    drawObject({width, height, positionX, positionY}) {
+        this.scenario.fillStyle = '#eee';
+        this.scenario.fillRect(positionX, positionY, width, height);
+    }
 }

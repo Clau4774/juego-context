@@ -1,5 +1,6 @@
 export class Object {
-    constructor(width, height, positionX, positionY) {
+    width;
+    constructor({width, height, positionX, positionY}) {
         this.width = width;
         this.height = height;
         this.positionX = positionX;
@@ -8,7 +9,10 @@ export class Object {
 
     getDimensions() {
         return {
-            width, height
+            width: this.width,
+            height: this.height,
+            positionX: this.positionX,
+            positionY: this.positionY
         }
     }
 }
