@@ -15,20 +15,33 @@ export class Player extends Object {
 
         console.log(leftCoalition, rightCoalition, topCoalition, bottomCoalition)
 
-        if(keyPress.key === 'd' && !rightCoalition && !bottomCoalition) {
-            return this.positionX = this.positionX + this.speed
-            ;}
+        const rightMoveVerificationCondition = rightCoalition && topCoalition && bottomCoalition;
+        const leftMoveVerificationCondition = leftCoalition && topCoalition && bottomCoalition;
+        const topMoveVerificationCondition = topCoalition && leftCoalition && rightCoalition;
+        const bottomMoveVerificationCondition = bottomCoalition && leftCoalition && rightCoalition;
+
+        if(keyPress.key === 'd') {
+            return !rightMoveVerificationCondition 
+            ? this.positionX = this.positionX + this.speed
+            : null
+        }
 
         if(keyPress.key === 'a') {
-            return this.positionX = this.positionX - this.speed;
+            return !leftMoveVerificationCondition
+            ? this.positionX = this.positionX - this.speed
+            : null;
         }
 
         if(keyPress.key === 'w') {
-            return this.positionY = this.positionY - this.speed;
+            return !topMoveVerificationCondition 
+            ? this.positionY = this.positionY - this.speed
+            : null
         }
 
         if(keyPress.key === 's') {
-            return this.positionY = this.positionY + this.speed;
+            return !bottomMoveVerificationCondition 
+            ? this.positionY = this.positionY + this.speed
+            : null
         }
     }
 }
