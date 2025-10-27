@@ -26,11 +26,16 @@ export class Controller {
     }
 
     drawPlayer() {
-       this.drawObject(this.player.getDimensions());
+       this.drawObject(this.player.getDimensionsAndPosition());
     }
 
     movePlayer(event) {
         this.player.move(event);
         this.drawPlayer();
+    }
+
+    detectCoalition(object) {
+        const coalitionResult = this.player.detectCoalition(object);
+        console.log(coalitionResult)
     }
 }
