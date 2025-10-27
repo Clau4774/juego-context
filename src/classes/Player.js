@@ -1,21 +1,34 @@
 import { Object } from "./Object.js";
 
 export class Player extends Object {
-    constructor({width, height, positionX, positionY, speed}) {
+    constructor({width, height, positionX, positionY, speed, color}) {
         super({width, height, positionX, positionY});
         this.speed = speed;
+        this.color = color;
     }
 
-    move(keyPress){
-        console.log(this.positionX, 'positionX');
-        console.log(this.positionY, 'positionY');
+    move(keyPress, otherObject){
+        // console.log(this.positionX, 'positionX');
+        // console.log(this.positionY, 'positionY');
 
-        if(keyPress.key === 'd') return this.positionX = this.positionX + this.speed;
+        const {leftCoalition, rightCoalition, topCoalition, bottomCoalition} = this.detectCoalition(otherObject);
 
-        if(keyPress.key === 'a') return this.positionX = this.positionX - this.speed;
+        console.log(leftCoalition, rightCoalition, topCoalition, bottomCoalition)
 
-        if(keyPress.key === 'w') return this.positionY = this.positionY - this.speed;
+        if(keyPress.key === 'd' && !rightCoalition && !bottomCoalition) {
+            return this.positionX = this.positionX + this.speed
+            ;}
 
-        if(keyPress.key === 's') return this.positionY = this.positionY + this.speed;
+        if(keyPress.key === 'a') {
+            return this.positionX = this.positionX - this.speed;
+        }
+
+        if(keyPress.key === 'w') {
+            return this.positionY = this.positionY - this.speed;
+        }
+
+        if(keyPress.key === 's') {
+            return this.positionY = this.positionY + this.speed;
+        }
     }
 }

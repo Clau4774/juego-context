@@ -10,8 +10,8 @@ export class Controller {
         const scenarioWidth = innerWidth; 
         const scenarioHeight = innerHeight;
 
-        console.log(scenarioWidth, 'scenarioWidth')
-        console.log(scenarioHeight, 'scenarioHeight')
+        // console.log(scenarioWidth, 'scenarioWidth')
+        // console.log(scenarioHeight, 'scenarioHeight')
 
         this.scenario.canvas.width = scenarioWidth;
         this.scenario.canvas.height = scenarioHeight;
@@ -20,21 +20,24 @@ export class Controller {
         this.scenario.fillRect(0, 0, scenarioWidth, scenarioHeight)
     }
 
-    drawObject({width, height, positionX, positionY}) {
-        this.scenario.fillStyle = this.principalColor;
+    drawObject({width, height, positionX, positionY, color = this.principalColor}) {
+        this.scenario.fillStyle = color;
         this.scenario.fillRect(positionX, positionY, width, height);
     }
 
     drawPlayer() {
-       this.drawObject(this.player.getDimensionsAndPosition());
+        const {width, height, positionX, positionY} = this.player.getDimensionsAndPosition();
+        const color = this.player.color;
+        const playerStats = {width, height, positionX, positionY, color}
+       this.drawObject(playerStats);
     }
 
-    movePlayer(event) {
-        this.player.move(event);
+    movePlayer(event, object) {
+        this.player.move(event, object);
         this.drawPlayer();
     }
 
-    detectCoalition(object) {
+    controllerDetectCoalition(object) {
         const coalitionResult = this.player.detectCoalition(object);
         console.log(coalitionResult)
     }

@@ -28,11 +28,23 @@ export class Object {
         const {startWidth, endWidth, startHeight, endHeight} = this.getVolume();
         const {startWidth: otherStartWidth, endWidth: otherEndWidth, startHeight: otherStartHeight, endHeight: otherEndHeight} = otherObject.getVolume();
 
-        const leftCoalition = startWidth <= otherEndWidth ? true : false;
-        const rightCoalition = endWidth >= otherStartWidth ? true : false;
+        const leftCoalition = startWidth <= otherEndWidth && startWidth >= otherStartWidth ? true : false;
+        const rightCoalition = endWidth >= otherStartWidth && endWidth <= otherEndWidth? true : false;
+        
+        const topCoalition = startHeight <= otherEndHeight && startHeight >= otherStartHeight;
+        const bottomCoalition = endHeight >= otherStartHeight && endHeight <= otherEndHeight;
 
-        console.log(leftCoalition, 'leftCoalition')
-        console.log(rightCoalition, 'rightCoalition')
+        console.log(startWidth, 'startWidth', otherStartWidth, 'otherStartWidth')
+        console.log(endWidth, 'endWidth', otherEndWidth, 'otherEndWidth')
+        console.log(startHeight, 'startHeight', otherStartHeight, 'otherStartHeight')
+        console.log(endHeight, 'endHeight', otherEndHeight, 'otherEndHeight')
+
+        return {
+            leftCoalition,
+            rightCoalition,
+            topCoalition,
+            bottomCoalition
+        }
 
     }
 }
