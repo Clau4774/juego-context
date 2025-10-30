@@ -17,27 +17,29 @@ export class Object {
 
     getVolume() {
         return {
-            startWidth: this.positionX,
-            endWidth: this.positionX + this.width,
-            startHeight: this.positionY,
-            endHeight: this.positionY + this.height
+            leftSide: this.positionX,
+            rightSide: this.positionX + this.width,
+            topSide: this.positionY,
+            bottomSide: this.positionY + this.height
         }
     }
 
     detectCoalition(otherObject) {
-        const {startWidth, endWidth, startHeight, endHeight} = this.getVolume();
-        const {startWidth: otherStartWidth, endWidth: otherEndWidth, startHeight: otherStartHeight, endHeight: otherEndHeight} = otherObject.getVolume();
+        const {leftSide, rightSide, topSide, bottomSide} = this.getVolume();
+        const {leftSide: otherLeftSide, rightSide: otherRightSide, topSide: otherTopSide, bottomSide: otherBottomSide} = otherObject.getVolume();
 
-        const leftCoalition = startWidth <= otherEndWidth && startWidth >= otherStartWidth ? true : false;
-        const rightCoalition = endWidth >= otherStartWidth && endWidth <= otherEndWidth? true : false;
+        const leftCoalition = leftSide <= otherRightSide && leftSide >= otherLeftSide ? true : false;
+        const rightCoalition = rightSide >= otherLeftSide && rightSide <= otherRightSide? true : false;
         
-        const topCoalition = startHeight <= otherEndHeight && startHeight >= otherStartHeight;
-        const bottomCoalition = endHeight >= otherStartHeight && endHeight <= otherEndHeight;
+        const topCoalition = topSide <= otherBottomSide  && topSide > otherTopSide ? true : false;
+        const bottomCoalition = bottomSide >= otherTopSide && bottomSide <= otherBottomSide ? true : false;
 
-        console.log(startWidth, 'startWidth', otherStartWidth, 'otherStartWidth')
-        console.log(endWidth, 'endWidth', otherEndWidth, 'otherEndWidth')
-        console.log(startHeight, 'startHeight', otherStartHeight, 'otherStartHeight')
-        console.log(endHeight, 'endHeight', otherEndHeight, 'otherEndHeight')
+        console.log(leftCoalition, 'leftSide',
+            rightCoalition, 'rightCoalition',
+            topCoalition, 'topCoalition',
+            bottomCoalition, 'bottomCoalition'
+        )
+        
 
         return {
             leftCoalition,
@@ -46,5 +48,9 @@ export class Object {
             bottomCoalition
         }
 
+    }
+
+    detectMultipleCoalitions(objectsToCheck) {
+        return objectsToCheck.map(elem => this.detectCoalition(elem))
     }
 }

@@ -1,4 +1,7 @@
 export class Controller {
+
+    objects = [];
+
     constructor(scenario, player) {
         this.scenario = scenario;
         this.player = player
@@ -25,19 +28,34 @@ export class Controller {
         this.scenario.fillRect(positionX, positionY, width, height);
     }
 
+    drawObjects(objects) {
+        objects.map(item => this.drawObject(item.getDimensionsAndPosition()));
+    }
+
     drawPlayer() {
         const {width, height, positionX, positionY} = this.player.getDimensionsAndPosition();
         const color = this.player.color;
-        const playerStats = {width, height, positionX, positionY, color}
-       this.drawObject(playerStats);
+        const playerStats = {width, height, positionX, positionY, color};
+        this.drawObject(playerStats);
     }
 
-    movePlayer(event, object) {
-        this.player.move(event, object);
-        this.drawPlayer();
+    movePlayer(event) {
+        this.getObjects().map(object => {
+            this.player.move(event, object)
+            this.drawPlayer();
+        })
+        //this.player.move(event, object);
     }
 
-    controllerDetectCoalition(object) {
+    addObjects(objects) {
+        this.objects = [...objects]
+    }
+
+    getObjects() {
+        return this.objects;
+    }
+
+    controllerDetectCoalition() {
         const coalitionResult = this.player.detectCoalition(object);
         console.log(coalitionResult)
     }

@@ -13,35 +13,43 @@ export class Player extends Object {
 
         const {leftCoalition, rightCoalition, topCoalition, bottomCoalition} = this.detectCoalition(otherObject);
 
-        console.log(leftCoalition, rightCoalition, topCoalition, bottomCoalition)
+        const rightBottomMoveVerificationCondition = rightCoalition && bottomCoalition;
+        const rightTopMoveVerificationCondition = rightCoalition && topCoalition;
 
-        const rightMoveVerificationCondition = rightCoalition && topCoalition && bottomCoalition;
-        const leftMoveVerificationCondition = leftCoalition && topCoalition && bottomCoalition;
-        const topMoveVerificationCondition = topCoalition && leftCoalition && rightCoalition;
-        const bottomMoveVerificationCondition = bottomCoalition && leftCoalition && rightCoalition;
+        const leftBottomMoveVerificationCondition = leftCoalition && bottomCoalition;
+        const leftTopMoveVerificationCondition = leftCoalition && topCoalition;
+
+        const topLeftMoveVerificationCondition = topCoalition && leftCoalition;
+        const topRightMoveVerificationCondition = topCoalition && rightCoalition;
+
+        const bottomLeftMoveVerificationCondition = bottomCoalition && leftCoalition;
+        const bottomRightMoveVerificationCondition = bottomCoalition && rightCoalition;
 
         if(keyPress.key === 'd') {
-            return !rightMoveVerificationCondition 
-            ? this.positionX = this.positionX + this.speed
-            : null
+            if(rightBottomMoveVerificationCondition && rightTopMoveVerificationCondition) {
+                console.log('entra D')
+                return
+            };
+            
+            return this.positionX = this.positionX + this.speed;
         }
 
         if(keyPress.key === 'a') {
-            return !leftMoveVerificationCondition
-            ? this.positionX = this.positionX - this.speed
-            : null;
+            if(leftBottomMoveVerificationCondition) return;
+            if(leftTopMoveVerificationCondition) return;
+            return this.positionX = this.positionX - this.speed;
         }
 
         if(keyPress.key === 'w') {
-            return !topMoveVerificationCondition 
-            ? this.positionY = this.positionY - this.speed
-            : null
+            if(topLeftMoveVerificationCondition) return;
+            if(topRightMoveVerificationCondition) return;
+            return this.positionY = this.positionY - this.speed;
         }
 
         if(keyPress.key === 's') {
-            return !bottomMoveVerificationCondition 
-            ? this.positionY = this.positionY + this.speed
-            : null
+            if(bottomLeftMoveVerificationCondition) return;
+            if(bottomRightMoveVerificationCondition) return;
+            return this.positionY = this.positionY + this.speed;
         }
     }
 }
