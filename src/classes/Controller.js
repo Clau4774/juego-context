@@ -1,3 +1,5 @@
+
+
 export class Controller {
 
     objects = [];
@@ -29,7 +31,7 @@ export class Controller {
     }
 
     drawObjects(objects) {
-        objects.map(item => this.drawObject(item.getDimensionsAndPosition()));
+        objects.forEach(item => this.drawObject(item.getDimensionsAndPosition()));
     }
 
     drawPlayer() {
@@ -40,11 +42,42 @@ export class Controller {
     }
 
     movePlayer(event) {
-        this.getObjects().map(object => {
-            this.player.move(event, object)
-            this.drawPlayer();
+        const key = event.key;
+        let dx = 0, dy = 0;
+        const speed = this.player.speed || 0;
+
+        switch(key) {
+            case 'd': dx = speed;
+            break;
+            case 'a': dx = -speed;
+            break;
+            case 'w': dy = -speed;
+            break;
+            case 's': dy = speed;
+            break;
+            default: this.drawPlayer();
+            return;
+        }
+
+        const tempPlayer = this.player.nextCloneWith(dx, dy);
+
+        console.log(tempPlayer)
+
+        const collision = this.getObjects().some(obj => {
+            const c = tempPlayer.detectCoalition(obj);
+            const horizontalOverlap = c.leftCoalition || c.rightCoalition;
+
+            const verticalOverlap = c.topCoalition || c.bottomCoalition;
+            return horizontalOverlap && verticalOverlap;
         })
-        //this.player.move(event, object);
+        console.log(collision, 'collision')
+        if(!collision) {
+            this.player.moveBy(dx, dy)
+        }
+
+        this.makeScenario();
+        this.drawObjects(this.getObjects());
+        this.drawPlayer();
     }
 
     addObjects(objects) {

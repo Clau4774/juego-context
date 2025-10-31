@@ -6,6 +6,17 @@ export class Object {
         this.positionY = positionY;
     }
 
+    clone() {
+        const clonedObject = new Object({
+            width: this.width,
+            height: this.height,
+            positionX: this.positionX,
+            positionY: this.positionY
+        })
+
+        return clonedObject;
+    }
+
     getDimensionsAndPosition() {
         return {
             width: this.width,
@@ -39,7 +50,6 @@ export class Object {
             topCoalition, 'topCoalition',
             bottomCoalition, 'bottomCoalition'
         )
-        
 
         return {
             leftCoalition,
@@ -48,9 +58,5 @@ export class Object {
             bottomCoalition
         }
 
-    }
-
-    detectMultipleCoalitions(objectsToCheck) {
-        return objectsToCheck.map(elem => this.detectCoalition(elem))
     }
 }

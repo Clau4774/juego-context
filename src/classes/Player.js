@@ -7,49 +7,15 @@ export class Player extends Object {
         this.color = color;
     }
 
-    move(keyPress, otherObject){
-        // console.log(this.positionX, 'positionX');
-        // console.log(this.positionY, 'positionY');
+    moveBy(moveX, moveY){
+        this.positionX += moveX;
+        this.positionY += moveY
+    }
 
-        const {leftCoalition, rightCoalition, topCoalition, bottomCoalition} = this.detectCoalition(otherObject);
-
-        const rightBottomMoveVerificationCondition = rightCoalition && bottomCoalition;
-        const rightTopMoveVerificationCondition = rightCoalition && topCoalition;
-
-        const leftBottomMoveVerificationCondition = leftCoalition && bottomCoalition;
-        const leftTopMoveVerificationCondition = leftCoalition && topCoalition;
-
-        const topLeftMoveVerificationCondition = topCoalition && leftCoalition;
-        const topRightMoveVerificationCondition = topCoalition && rightCoalition;
-
-        const bottomLeftMoveVerificationCondition = bottomCoalition && leftCoalition;
-        const bottomRightMoveVerificationCondition = bottomCoalition && rightCoalition;
-
-        if(keyPress.key === 'd') {
-            if(rightBottomMoveVerificationCondition && rightTopMoveVerificationCondition) {
-                console.log('entra D')
-                return
-            };
-            
-            return this.positionX = this.positionX + this.speed;
-        }
-
-        if(keyPress.key === 'a') {
-            if(leftBottomMoveVerificationCondition) return;
-            if(leftTopMoveVerificationCondition) return;
-            return this.positionX = this.positionX - this.speed;
-        }
-
-        if(keyPress.key === 'w') {
-            if(topLeftMoveVerificationCondition) return;
-            if(topRightMoveVerificationCondition) return;
-            return this.positionY = this.positionY - this.speed;
-        }
-
-        if(keyPress.key === 's') {
-            if(bottomLeftMoveVerificationCondition) return;
-            if(bottomRightMoveVerificationCondition) return;
-            return this.positionY = this.positionY + this.speed;
-        }
+    nextCloneWith(dx = 0, dy = 0) {
+        const clone = this.clone();
+        clone.positionX += dx,
+        clone.positionY += dy;
+        return clone
     }
 }

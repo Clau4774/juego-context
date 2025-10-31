@@ -23,13 +23,22 @@ const anotherObjectConfig = {
 
 const anotherObject = new Object(anotherObjectConfig);
 
+const object3Config = {
+    width: 200.5,
+    height: 200.5,
+    positionX: 60.5,
+    positionY: 200.5
+}
+const object3 = new Object(object3Config);
+
+
 const player = new Player({width: 50.5, height: 100.5, positionX: 30.5, positionY: 30.5, speed: 10, color: "red"})
 
 const controller = new Controller(ctx, player);
 
 controller.makeScenario();
 
-const objectsToDraw = [floorObject, anotherObject]
+const objectsToDraw = [floorObject, anotherObject, object3];
 
 controller.addObjects(objectsToDraw);
 
@@ -44,5 +53,5 @@ addEventListener('keypress', (event) => {
     // controller.controllerDetectCoalition(floorObject);
     controller.drawObjects(result);
     
-    controller.movePlayer(event, anotherObject); 
+    controller.movePlayer(event); 
 })
