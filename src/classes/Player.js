@@ -11,11 +11,4 @@ export class Player extends Object {
         this.positionX += moveX;
         this.positionY += moveY
     }
-
-    nextCloneWith(dx = 0, dy = 0) {
-        const clone = this.clone();
-        clone.positionX += dx,
-        clone.positionY += dy;
-        return clone
-    }
 }

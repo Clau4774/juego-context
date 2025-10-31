@@ -7,6 +7,7 @@ export class Controller {
     constructor(scenario, player) {
         this.scenario = scenario;
         this.player = player
+        this.tempPlayer = this.player.clone();
     }
 
     principalColor = '#eee';
@@ -59,15 +60,18 @@ export class Controller {
             return;
         }
 
-        const tempPlayer = this.player.nextCloneWith(dx, dy);
+        this.tempPlayer.positionX = this.player.positionX + dx;
+        this.tempPlayer.positionY = this.player.positionY + dy;
 
-        console.log(tempPlayer)
+        console.log(this.tempPlayer)
 
         const collision = this.getObjects().some(obj => {
-            const c = tempPlayer.detectCoalition(obj);
+            const c = this.tempPlayer.detectCoalition(obj);
             const horizontalOverlap = c.leftCoalition || c.rightCoalition;
 
             const verticalOverlap = c.topCoalition || c.bottomCoalition;
+            console.log(horizontalOverlap, 'horizontalOverlap');
+            console.log(verticalOverlap, 'verticalOverlap');
             return horizontalOverlap && verticalOverlap;
         })
         console.log(collision, 'collision')

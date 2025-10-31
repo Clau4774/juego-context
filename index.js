@@ -32,7 +32,7 @@ const object3Config = {
 const object3 = new Object(object3Config);
 
 
-const player = new Player({width: 50.5, height: 100.5, positionX: 30.5, positionY: 30.5, speed: 10, color: "red"})
+const player = new Player({width: 50.5, height: 50.5, positionX: 30.5, positionY: 30.5, speed: 10, color: "red"})
 
 const controller = new Controller(ctx, player);
 
